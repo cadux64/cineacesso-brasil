@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CineAcesso Brasil - Canvas Interativo</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #FDFBF8; 
+            color: #3D352E; 
+        }
+        .highlight {
+            color: #28533D; 
+        }
+        .accent-bg {
+            background-color: #EAC435; 
+        }
+        .card {
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05);
+        }
+        .chart-container {
+            position: relative;
+            width: 100%;
+            max-width: 800px;
+            margin-left: auto;
+            margin-right: auto;
+            height: 300px;
+            max-height: 400px;
+        }
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <header class="bg-white/80 backdrop-blur-md sticky top-0 z-50 shadow-sm">
+        <nav class="container mx-auto px-6 py-3 flex justify-between items-center">
+            <h1 class="text-xl font-bold highlight">CineAcesso Brasil</h1>
+            <div class="hidden md:flex space-x-8">
+                <a href="#desafio" class="hover:text-green-800 transition-colors">O Desafio</a>
+                <a href="#solucao" class="hover:text-green-800 transition-colors">Nossa Solução</a>
+                <a href="#impacto" class="hover:text-green-800 transition-colors">Impacto</a>
+                <a href="#sustentabilidade" class="hover:text-green-800 transition-colors">Sustentabilidade</a>
+            </div>
+        </nav>
+    </header>
+
+    <main>
+        <section id="hero" class="py-20 bg-neutral-50">
+            <div class="container mx-auto px-6 text-center">
+                <h2 class="text-4xl md:text-6xl font-bold tracking-tight text-gray-800">Democratizando o acesso ao <span class="highlight">cinema nacional</span>.</h2>
+                <p class="mt-4 text-lg text-gray-600 max-w-3xl mx-auto">Uma plataforma de streaming open-source e inclusiva, criada para levar a riqueza do cinema brasileiro a todos os cantos do país, quebrando barreiras digitais e culturais.</p>
+            </div>
+        </section>
+
+        <section id="desafio" class="py-16 md:py-24">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold highlight">O Desafio: Exclusão Cultural e Digital</h3>
+                    <p class="mt-2 text-gray-600 max-w-2xl mx-auto">Milhões de brasileiros enfrentam barreiras que os impedem de acessar a cultura e a informação. O CineAcesso Brasil nasce para enfrentar diretamente essa desigualdade.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8 text-center">
+                    <div class="bg-white p-6 rounded-lg shadow-md">
+                        <div class="text-5xl font-bold highlight" id="stat-internet">19%</div>
+                        <p class="mt-2 font-semibold">da população não tem acesso à internet</p>
+                        <p class="text-sm text-gray-500">Resultando em uma profunda exclusão digital que limita oportunidades.</p>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg shadow-md col-span-1 lg:col-span-2">
+                        <h4 class="text-xl font-bold text-gray-800 mb-3">Populações Mais Afetadas</h4>
+                        <div class="flex flex-wrap justify-center gap-3">
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Baixa Renda</span>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Áreas Rurais</span>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Indígenas</span>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Quilombolas</span>
+                            <span class="bg-green-100 text-green-800 px-3 py-1 rounded-full text-sm font-medium">Periferias</span>
+                        </div>
+                         <p class="mt-4 text-sm text-gray-500">Essas comunidades enfrentam os maiores impactos, como a perpetuação do ciclo de pobreza e o analfabetismo cultural.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="solucao" class="py-16 md:py-24 bg-neutral-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold highlight">Nossa Solução: Acesso e Inclusão</h3>
+                    <p class="mt-2 text-gray-600 max-w-2xl mx-auto">Desenvolvemos uma proposta de valor focada em tecnologia inclusiva e conteúdo relevante para transformar o acesso ao cinema em um direito universal.</p>
+                </div>
+
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="card bg-white p-6 rounded-lg">
+                        <h4 class="font-bold text-lg">Plataforma Gratuita e Open-Source</h4>
+                        <p class="text-sm text-gray-600 mt-2">Um app e site de streaming e download de filmes brasileiros independentes, sem custos e com código aberto para a comunidade.</p>
+                    </div>
+                    <div class="card bg-white p-6 rounded-lg">
+                        <h4 class="font-bold text-lg">Foco em Inclusão Digital</h4>
+                        <p class="text-sm text-gray-600 mt-2">Compressão de vídeo para economizar dados, modo offline, integração com Wi-Fi comunitário e navegação gratuita (zero-rating).</p>
+                    </div>
+                    <div class="card bg-white p-6 rounded-lg">
+                        <h4 class="font-bold text-lg">Curadoria Colaborativa</h4>
+                        <p class="text-sm text-gray-600 mt-2">Cineclubes e instituições parceiras ajudam a selecionar filmes, garantindo um catálogo diverso e representativo.</p>
+                    </div>
+                     <div class="card bg-white p-6 rounded-lg">
+                        <h4 class="font-bold text-lg">IA para Recomendações</h4>
+                        <p class="text-sm text-gray-600 mt-2">Inteligência artificial que sugere filmes com base no perfil do usuário e incentiva o consumo de narrativas locais.</p>
+                    </div>
+                    <div class="card bg-white p-6 rounded-lg accent-bg">
+                        <h4 class="font-bold text-lg text-brown-900">Economia de Dados de até 50%</h4>
+                        <p class="text-sm text-brown-800 mt-2">Nossa tecnologia permite um consumo de dados até 50% menor que o de concorrentes, viabilizando o acesso em conexões limitadas.</p>
+                    </div>
+                    <div class="card bg-white p-6 rounded-lg">
+                        <h4 class="font-bold text-lg">Escalável para todo o Brasil</h4>
+                        <p class="text-sm text-gray-600 mt-2">Diferente de iniciativas locais, nosso modelo foi pensado para crescer e alcançar comunidades em todo o território nacional.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+        
+        <section id="acessibilidade" class="py-16 md:py-24">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold highlight">Tecnologia para Todos</h3>
+                    <p class="mt-2 text-gray-600 max-w-2xl mx-auto">Compromisso com a acessibilidade para que ninguém fique de fora. A plataforma é projetada para ser leve, compatível e fácil de usar.</p>
+                </div>
+                <div class="max-w-4xl mx-auto bg-white p-8 rounded-lg shadow-lg">
+                    <ul class="space-y-4">
+                        <li class="flex items-start"><span class="text-green-600 font-bold mr-3">✔</span><div><strong class="text-gray-800">Padrão WCAG 2.2:</strong> Conformidade com as diretrizes globais de acessibilidade web.</div></li>
+                        <li class="flex items-start"><span class="text-green-600 font-bold mr-3">✔</span><div><strong class="text-gray-800">Recursos Inclusivos:</strong> Legendas, audiodescrição, navegação por voz/teclado, alto contraste e suporte a leitores de tela.</div></li>
+                        <li class="flex items-start"><span class="text-green-600 font-bold mr-3">✔</span><div><strong class="text-gray-800">App Leve (&lt;50MB):</strong> Ocupa pouco espaço e funciona bem em celulares de baixo custo (Android 8+ / iOS 12+).</div></li>
+                        <li class="flex items-start"><span class="text-green-600 font-bold mr-3">✔</span><div><strong class="text-gray-800">Streaming Adaptativo:</strong> Qualidade de vídeo se ajusta automaticamente a conexões lentas, sem interrupções.</div></li>
+                    </ul>
+                </div>
+            </div>
+        </section>
+
+
+        <section id="impacto" class="py-16 md:py-24 bg-neutral-50">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold highlight">Impacto Social Esperado</h3>
+                    <p class="mt-2 text-gray-600 max-w-2xl mx-auto">Nossas metas são ambiciosas e refletem nosso compromisso em gerar uma mudança real na vida de milhões de brasileiros, promovendo a diversidade e o debate.</p>
+                </div>
+                
+                <div class="text-center mb-10">
+                     <p class="text-gray-600">Alcance Potencial</p>
+                     <p class="text-4xl font-bold text-gray-800">10 a 20 milhões de brasileiros</p>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="impactoChart"></canvas>
+                </div>
+                <p class="text-center mt-4 text-sm text-gray-500">Metas quantitativas para os primeiros 2 anos do projeto.</p>
+            </div>
+        </section>
+
+        <section id="sustentabilidade" class="py-16 md:py-24">
+            <div class="container mx-auto px-6">
+                <div class="text-center mb-12">
+                    <h3 class="text-3xl font-bold highlight">Modelo de Sustentabilidade</h3>
+                    <p class="mt-2 text-gray-600 max-w-2xl mx-auto">Um modelo social híbrido garante a perenidade do projeto, combinando recursos de diversas fontes, compromisso ambiental e governança transparente.</p>
+                </div>
+                <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <div class="bg-white p-6 rounded-lg border-l-4 border-green-600">
+                        <h4 class="font-bold text-lg">Fontes de Receita</h4>
+                        <ul class="text-sm text-gray-600 mt-2 list-disc list-inside space-y-1">
+                            <li>Doações e parcerias com ONGs</li>
+                            <li>Incentivos fiscais (Lei do Audiovisual)</li>
+                            <li>Anúncios éticos e não invasivos</li>
+                            <li>Features premium opcionais</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg border-l-4 border-yellow-500">
+                        <h4 class="font-bold text-lg">Sustentabilidade Ambiental</h4>
+                        <ul class="text-sm text-gray-600 mt-2 list-disc list-inside space-y-1">
+                           <li>Servidores verdes (energia renovável)</li>
+                           <li>Compressão de dados (-30% CO₂)</li>
+                           <li>Modo "eco" de baixo consumo de energia</li>
+                        </ul>
+                    </div>
+                    <div class="bg-white p-6 rounded-lg border-l-4 border-blue-600">
+                        <h4 class="font-bold text-lg">Governança Transparente</h4>
+                         <ul class="text-sm text-gray-600 mt-2 list-disc list-inside space-y-1">
+                           <li>Modelo open-source</li>
+                           <li>Conselho comunitário participativo</li>
+                           <li>Relatórios anuais de impacto</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="bg-gray-800 text-white py-8">
+        <div class="container mx-auto px-6 text-center">
+            <p>&copy; 2025 | @cadux64 - Todos os direitos reservados.</p>
+            <p class="text-sm text-gray-400 mt-2">Um projeto dedicado à inclusão cultural e à democratização do cinema nacional.</p>
+        </div>
+    </footer>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            function animateValue(obj, start, end, duration) {
+                let startTimestamp = null;
+                const step = (timestamp) => {
+                    if (!startTimestamp) startTimestamp = timestamp;
+                    const progress = Math.min((timestamp - startTimestamp) / duration, 1);
+                    obj.innerHTML = Math.floor(progress * (end - start) + start) + '%';
+                    if (progress < 1) {
+                        window.requestAnimationFrame(step);
+                    }
+                };
+                window.requestAnimationFrame(step);
+            }
+
+            const statInternet = document.getElementById('stat-internet');
+            if(statInternet) {
+                 const observer = new IntersectionObserver((entries) => {
+                    entries.forEach(entry => {
+                        if (entry.isIntersecting) {
+                            animateValue(statInternet, 0, 19, 1500);
+                            observer.unobserve(entry.target);
+                        }
+                    });
+                }, { threshold: 0.5 });
+                observer.observe(statInternet);
+            }
+
+            const chartCtx = document.getElementById('impactoChart')?.getContext('2d');
+            if (chartCtx) {
+                const chartData = {
+                    labels: ['Usuários na Plataforma', 'Visualizações em Filmes Indígenas', 'Pessoas Capacitadas'],
+                    datasets: [{
+                        label: 'Metas em 2 Anos',
+                        data: [5000000, 1000000, 100000],
+                        backgroundColor: [
+                            'rgba(40, 83, 61, 0.7)',
+                            'rgba(234, 196, 53, 0.8)',
+                            'rgba(61, 53, 46, 0.7)',
+                        ],
+                        borderColor: [
+                            '#28533D',
+                            '#EAC435',
+                            '#3D352E',
+                        ],
+                        borderWidth: 1
+                    }]
+                };
+
+                 const impactChartObserver = new IntersectionObserver((entries) => {
+                     entries.forEach(entry => {
+                         if (entry.isIntersecting) {
+                             new Chart(chartCtx, {
+                                 type: 'bar',
+                                 data: chartData,
+                                 options: {
+                                     indexAxis: 'y',
+                                     responsive: true,
+                                     maintainAspectRatio: false,
+                                     plugins: {
+                                         legend: {
+                                             display: false
+                                         },
+                                         tooltip: {
+                                             callbacks: {
+                                                 label: function(context) {
+                                                     let label = context.dataset.label || '';
+                                                     if (label) {
+                                                         label += ': ';
+                                                     }
+                                                     if (context.parsed.x !== null) {
+                                                         label += new Intl.NumberFormat('pt-BR').format(context.parsed.x);
+                                                     }
+                                                     return label;
+                                                 }
+                                             }
+                                         }
+                                     },
+                                     scales: {
+                                         x: {
+                                             beginAtZero: true,
+                                             ticks: {
+                                                 callback: function(value, index, values) {
+                                                     if (value >= 1000000) return (value / 1000000) + 'M';
+                                                     if (value >= 1000) return (value / 1000) + 'k';
+                                                     return value;
+                                                 }
+                                             }
+                                         }
+                                     }
+                                 }
+                             });
+                             impactChartObserver.unobserve(entry.target);
+                         }
+                     });
+                 }, { threshold: 0.5 });
+                 impactChartObserver.observe(document.getElementById('impactoChart'));
+            }
+
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    e.preventDefault();
+                    document.querySelector(this.getAttribute('href')).scrollIntoView({
+                        behavior: 'smooth'
+                    });
+                });
+            });
+        });
+    </script>
+</body>
+</html>
